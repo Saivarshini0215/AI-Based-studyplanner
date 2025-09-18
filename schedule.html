@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Plan</title>
+</head>
+<body>
+    <h1>Your Study Plan</h1>
+    
+    {% for day, tasks in study_plan.items() %}
+    <h2>Date: {{ day }}</h2>
+    <ul>
+        {% for task in tasks %}
+        <li>Study {{ task.topic }} for {{ task.hours }} hour(s)</li>
+        {% endfor %}
+    </ul>
+    {% endfor %}
+    
+    <br><br>
+    <a href="/">Create a New Plan</a>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Planner</title>
+</head>
+<body>
+    <h1>AI-Based Study Planner</h1>
+    <form method="POST">
+        <h2>Enter Study Topics:</h2>
+        
+        <div id="topic-container">
+            <div class="topic-row">
+                <label>Topic:</label>
+                <input type="text" name="topic">
+                <label>Hours Needed:</label>
+                <input type="number" name="hours_needed">
+                <label>Difficulty (1-5):</label>
+                <input type="number" name="difficulty" min="1" max="5">
+                <label>Deadline:</label>
+                <input type="date" name="deadline">
+            </div>
+        </div>
+        <br>
+<br>
+       <center> <button type="button" onclick="addTopic()">Add Another Topic</button></center>
+        
+        <h2>Available Study Hours per Day:</h2>
+        <input type="number" name="available_hours">
+        
+        <br><br>
+        <button type="submit">Generate Study Plan</button>
+    </form>
+    
+    <script>
+        function addTopic() {
+            const container = document.getElementById('topic-container');
+            const row = document.createElement('div');
+            row.className = 'topic-row';
+            row.innerHTML = `
+                <label>Topic:</label>
+                <input type="text" name="topic">
+                <label>Hours Needed:</label>
+                <input type="number" name="hours_needed">
+                <label>Difficulty (1-5):</label>
+                <input type="number" name="difficulty" min="1" max="5">
+                <label>Deadline:</label>
+                <input type="date" name="deadline">
+            `;
+            container.appendChild(row);
+        }
+    </script>
+</body>
+</html>
